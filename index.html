@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ja">
   <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZCM2HVES4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HZCM2HVES4');
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="ULTIMATE AI STUDIO の公式ページです。AIクラフト研究所が開発しています。" />
@@ -160,7 +167,7 @@
         try { start = localStorage.getItem("uas-lang") || ((navigator.language || "ja").toLowerCase().indexOf("en") === 0 ? "en" : "ja"); } catch (err) {}
         if (start !== "ja") { applyLanguage(start); }
         var sel = document.getElementById("langSelect");
-        if (sel) { sel.addEventListener("change", function () { applyLanguage(sel.value); }); }
+        if (sel) { sel.addEventListener("change", function () { applyLanguage(sel.value); if (window.gtag) { gtag("event", "language_change", { language: sel.value }); } }); }
       })();
     </script>
   </body>
